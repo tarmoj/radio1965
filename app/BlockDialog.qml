@@ -33,18 +33,22 @@ Dialog {
         root.open();
     }
 
+    // A single top-level content child (see ReportDialog.qml): with the
+    // form and the "blocked" Label as two siblings, Dialog sized itself
+    // too short and the Block button sat outside it.
     ColumnLayout {
         width: root.availableWidth
         spacing: 8
-        visible: !root.blocked
 
         Label {
+            visible: !root.blocked
             text: qsTr("Block this author? Their posts will be hidden from your feed immediately, and the VÄIN team will be notified to review their content.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
 
         Button {
+            visible: !root.blocked
             Layout.alignment: Qt.AlignHCenter
             text: qsTr("Block")
             onClicked: {
@@ -54,12 +58,12 @@ Dialog {
                 root.blocked = true;
             }
         }
-    }
 
-    Label {
-        width: root.availableWidth
-        wrapMode: Text.Wrap
-        visible: root.blocked
-        text: qsTr("Author blocked - their posts are hidden from your feed.")
+        Label {
+            visible: root.blocked
+            text: qsTr("Author blocked - their posts are hidden from your feed.")
+            wrapMode: Text.Wrap
+            Layout.fillWidth: true
+        }
     }
 }
